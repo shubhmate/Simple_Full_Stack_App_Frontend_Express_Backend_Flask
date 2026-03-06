@@ -1,0 +1,50 @@
+=========================================
+STEPS TO START A SIMPLE EXPRESS APP
+=========================================
+
+1. INITIAL SETUP
+   - Install Node.js from https://nodejs.org (if not already installed).
+   - Create a new folder for your project on your computer.
+   - Open VS Code, then go to File > Open Folder and select your new folder.
+   - Open a terminal in VS Code (Ctrl + `).
+
+2. INITIALIZE THE PROJECT
+   - Run the following command to create a package.json file:
+     npm init -y
+   - Install the Express framework:
+     npm install express
+   - (Optional) Install Nodemon for auto-restarts during development:
+     npm install --save-dev nodemon
+
+3. CREATE THE SERVER FILE
+   - Create a file named 'app.js' in your project folder.
+   - Paste the following code into app.js:
+
+     const express = require('express');
+     const app = express();
+     const port = 3000;
+
+     app.get('/', (req, res) => {
+       res.send('Hello World! Your Express app is running.');
+     });
+
+     app.listen(port, () => {
+       console.log(`Server is live at http://localhost:${port}`);
+     });
+
+4. CONFIGURE SCRIPTS (Optional but Recommended)
+   - Open 'package.json'.
+   - Find the "scripts" section and replace it with:
+     "scripts": {
+       "start": "node app.js",
+       "dev": "nodemon app.js"
+     }
+
+5. RUN THE APP
+   - For standard start:
+     npm start
+   - For development (with auto-restart if Nodemon is installed):
+     npm run dev
+   - Open your browser and visit: http://localhost:3000
+
+=========================================

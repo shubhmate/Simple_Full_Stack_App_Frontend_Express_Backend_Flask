@@ -1,0 +1,79 @@
+===========================================================
+STEPS TO START A SIMPLE FLASK APP 
+===========================================================
+
+1. SYSTEM PREPARATION
+   - Install Python (v3.9 or higher) from https://python.org.
+   - CHECKBOX: During installation, check "Add Python to PATH".
+   - Verify in VS Code Terminal (Ctrl + `):
+     python --version
+
+2. VIRTUAL ENVIRONMENT (VENV) SETUP
+   - Why: Keeps your project dependencies isolated from other projects.
+   - Run: python -m venv venv
+   - ACTIVATE (Windows PowerShell): 
+     .\venv\Scripts\activate
+   - ACTIVATE (Mac/Linux/Git Bash): 
+     source venv/bin/activate
+   
+   *NOTE: If you see "Scripts cannot be executed" in PowerShell, run:
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+
+3. INSTALLING DEPENDENCIES
+   - Ensure your environment is active (you should see (venv) in the terminal).
+   - Install Flask: 
+     pip install flask
+   - (Optional) Install Axios/Requests for API calls: 
+     pip install requests
+
+4. CREATING THE APPLICATION (app.py)
+   - Create a file named 'app.py' and use this template:
+
+     from flask import Flask, render_template, jsonify
+
+     app = Flask(__name__)
+
+     # Basic Route
+     @app.route("/")
+     def home():
+         return "<h1>Flask is Active</h1><p>Visit /api for JSON data.</p>"
+
+     # JSON API Route
+     @app.route("/api")
+     def get_data():
+         return jsonify({"status": "success", "message": "API is working"})
+
+     if __name__ == "__main__":
+         # debug=True enables auto-restart on save
+         app.run(debug=True, port=5000)
+
+5. RUNNING & TESTING
+   - Run command: python app.py
+   - Open browser to: http://127.0.0.1:5000
+   - To Stop Server: Press Ctrl + C in the terminal.
+
+6. ADVANCED PROJECT STRUCTURE
+   - For a real website, create these folders:
+     /templates  (Put .html files here)
+     /static     (Put .css and .js files here)
+
+7. MANAGING DEPENDENCIES (Best Practice)
+   - Save your list of installed packages:
+     pip freeze > requirements.txt
+   - To reinstall them later or on another PC:
+     pip install -r requirements.txt
+
+8. TROUBLESHOOTING "ModuleNotFoundError"
+   - If you get "No module named flask", check that (venv) is visible in 
+     your terminal prompt. If not, repeat step 2.
+   - Ensure the Python Interpreter in VS Code is set to the Venv:
+     Press (Ctrl + Shift + P) > "Python: Select Interpreter" > Select 'venv'.
+
+9. USING HTML TEMPLATES
+   - Create a folder: /templates
+   - Put index.html inside /templates.
+   - In app.py, import: from flask import render_template
+   - Use: return render_template("index.html") inside your route.
+   - Tip: Use {{ variable_name }} in HTML to show Python data.
+
+===========================================================
